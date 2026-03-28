@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Donate to NGO - ClothBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="donate-container">
+        <h2>Donate Clothes to NGO</h2>
+
+        <form action="ngo-thankyou.html">
+
+            <!-- Select Type -->
+            <select required>
+                <option value="">Select Clothes Type</option>
+                <option>Winter Jackets</option>
+                <option>Kids Clothes</option>
+                <option>Blankets</option>
+                <option>Mens Wear</option>
+                <option>Ladies Wear</option>
+                <option>Jeans</option>
+                <option>Saree</option>
+
+                <option>Towels</option>
+                <option>Summer Outfits</option>
+
+
+            </select>
+
+            <!-- Quantity -->
+            <input type="number" id="weightInput" placeholder="Enter Weight (kg)" min="1" required>
+            <p><strong>Total Price: ₹ <span id="priceDisplay">0</span></strong></p>
+
+            <!-- 📦 Pricing Info -->
+            <h3>Pricing (Minimal Charges)</h3>
+            <p>30rs for 1Kg</p>
+
+            <!-- 🚚 Delivery Option -->
+            <select required>
+                <option value="">Delivery Option</option>
+                <option>I will deliver</option>
+                <option>Pickup from my location (+ ₹50)</option>
+            </select>
+
+            <!-- Address -->
+            <input type="text" placeholder="Enter Address" required>
+
+            <!-- Charges Info -->
+            <p><strong>Note:</strong> Minimal service charge + 5% GST included</p>
+
+            <button type="submit">Confirm Donation</button>
+
+        </form>
+    </div>
+    <script>
+        const weightInput = document.getElementById("weightInput");
+        const priceDisplay = document.getElementById("priceDisplay");
+
+        // Price per kg (you can change these values)
+        const pricePerKg = 30; // ₹30 per kg
+
+        weightInput.addEventListener("input", function () {
+            let weight = parseFloat(weightInput.value);
+
+            if (isNaN(weight) || weight <= 0) {
+                priceDisplay.textContent = 0;
+            } else {
+                let totalPrice = weight * pricePerKg;
+                priceDisplay.textContent = totalPrice.toFixed(0); // round to nearest rupee
+            }
+        });
+    </script>
+</body>
+<footer class="footer">
+    <p>© 2026 ClothBridge | Connecting Hearts ❤️</p>
+</footer>
+
+</html>

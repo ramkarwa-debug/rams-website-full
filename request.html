@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Clothes - ClothBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="donate-container">
+    <h2>Sell Clothes</h2>
+
+    <form action="request-success.html">
+
+        <!-- NGO Selection -->
+         <label>Select One or More NGOs (Hold Ctrl to select multiple)</label>
+        <select multiple required>
+    <option>Helping Hands NGO</option>
+    <option>Care India</option>
+    <option>Smile Foundation</option>
+    <option>Hope Trust</option>
+    <option>Helping Souls</option>
+    <option>Bright Future NGO</option>
+</select>
+
+ <!-- Category Selection -->
+        <label>Select Clothes Category</label>
+        <select id="categorySelect" required>
+    <option value="">Choose Category</option>
+    <option value="Blankets">Blankets</option>
+    <option value="Jackets">Jackets</option>
+    <option value="Jeans">Jeans</option>
+    <option value="Kids">Kids</option>
+    <option value="Men's Wear">Men's Wear</option>
+    <option value="Saree">Saree</option>
+    <option value="Women's Wear">Women's Wear</option>
+    
+    <option value="Summer Collection">Summer Collection</option>
+</select>
+
+         <!-- Image Display -->
+        <div id="imageContainer"></div>
+
+
+
+        <!-- Pricing -->
+        <h3>Pricing (Minimal Charges)</h3>
+        <p> 30rs for 1Kg</p>
+    
+
+        <button type="submit" class="btn">Send Request</button>
+
+    </form>
+</div>
+<script>
+const categorySelect = document.getElementById("categorySelect");
+const imageContainer = document.getElementById("imageContainer");
+
+const images = {
+    "Blankets": ["b1.png", "b2.png", "b3.png","b4.png", "b5.png"],
+    "Jackets": ["J1.png", "J2.png","J3.png", "J4.png","J5.png"],
+    "Jeans": ["j1.png", "j2.png"],
+    "Kids": ["K1.png", "K2.png", "K3.png","K4.png", "K5.png"],
+    "Men's Wear": ["m1.png", "m2.png"],
+    "Saree": ["S1.png", "S2.png"],
+    "Women's Wear": ["w1.png", "w2.png"],
+    "Woolean Caps": ["W1.png", "W2.png"],
+    "Summer Collection": ["s1.png", "s2.png","s3.png", "s4.png","s5.png", "s6.png","s7.png", "s8.png"]
+};
+
+categorySelect.addEventListener("change", function () {
+    const selected = categorySelect.value;
+    imageContainer.innerHTML = "";
+
+    if (images[selected]) {
+        images[selected].forEach(img => {
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+                <img src="Images/${selected}/${img}" width="120" style="margin:10px; border-radius:10px;">
+            `;
+
+            imageContainer.appendChild(div);
+        });
+    }
+});
+</script>
+</body>
+</html>
